@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lunavine — Decode Your Soul</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Lunavine — spiritual astrology. Discover your cosmic path." />
+  <style>
+    :root{
+      --bg:#05050b; --gold:#C9A86A; --violet:#5B3D94; --blue:#1A2A7A; --glass: rgba(255,255,255,0.02);
+      --accent:#00C6FF;
+      --maxW:1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial, sans-serif;background:linear-gradient(180deg,var(--bg),#03030a);color:#e8e8ef}
+    .wrap{max-width:var(--maxW);margin:0 auto;padding:28px}
+    /* top */
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{font-weight:700;color:var(--gold);letter-spacing:2px;font-size:20px}
+    .langs{display:flex;gap:8px;color:#bfbfdc}
+    .muteBtn{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--gold);padding:6px 10px;border-radius:10px;cursor:pointer}
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:28px;align-items:center;min-height:75vh}
+    h1{font-size:40px;margin:6px 0;background:linear-gradient(90deg,var(--accent),var(--violet));-webkit-background-clip:text;color:transparent}
+    p.lead{color:#cfcfe0;line-height:1.6}
+    .cta{margin-top:16px;display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--violet));padding:12px 18px;border-radius:12px;border:0;color:#041022;cursor:pointer}
+    .btn-ghost{background:transparent;border:1px solid rgba(201,168,106,0.14);color:var(--gold);padding:10px 14px;border-radius:10px}
+    /* scene box */
+    .scene{border-radius:16px;padding:6px;background:radial-gradient(circle at 30% 20%, rgba(0,198,255,0.02), transparent 10%), rgba(255,255,255,0.01);min-height:480px;display:flex;align-items:center;justify-content:center}
+    iframe{border-radius:12px;border:0;width:100%;height:100%}
+    /* sections */
+    section{padding:48px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:18px;border-radius:12px}
+    footer{padding:28px 0;text-align:center;color:#9b9bb0}
+    /* entrance overlay */
+    .overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,5,10,0.98),rgba(2,2,6,0.95));display:flex;align-items:center;justify-content:center;z-index:60}
+    .portal{display:flex;flex-direction:column;align-items:center;gap:18px;padding:30px;border-radius:16px;text-align:center}
+    .portal .logo{font-size:46px;font-weight:700;color:var(--gold);letter-spacing:4px}
+    .portal .tag{color:#dcdcf0;opacity:0.9}
+    .enterBtn{margin-top:6px;padding:12px 26px;border-radius:999px;background:linear-gradient(90deg,var(--gold),#ffd999);color:#05050b;border:0;cursor:pointer;font-weight:700}
+    .moon-anim{width:120px;height:120px;border-radius:999px;border:6px solid rgba(201,168,106,0.18);box-shadow:0 6px 30px rgba(201,168,106,0.08);display:flex;align-items:center;justify-content:center}
+    .moon-anim::after{content:"";width:66px;height:66px;border-radius:999px;border:4px solid rgba(255,255,255,0.04);box-shadow:0 0 40px rgba(201,168,106,0.18) inset;transform:rotate(18deg)}
+    /* responsive */
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.scene{height:360px}}
+  </style>
+</head>
+<body>
+  <!-- audio (replace url) -->
+  <audio id="bgAudio" loop crossorigin="anonymous">
+    <source src="REPLACE_WITH_AUDIO_URL.mp3" type="audio/mpeg">
+    <!-- Replace REPLACE_WITH_AUDIO_URL with your uploaded mp3 URL -->
+  </audio>
+
+  <div class="overlay" id="entryOverlay" role="dialog" aria-modal="true">
+    <div class="portal" role="button" tabindex="0" aria-label="Enter the Universe">
+      <div class="moon-anim" aria-hidden="true"></div>
+      <div class="logo">LUNAVINE</div>
+      <div class="tag">The universe has been waiting for you</div>
+      <button class="enterBtn" id="enterBtn">Enter</button>
+      <small style="color:#bfbfdc">Toggle sound after entering — top-right</small>
+    </div>
+  </div>
+
+  <div class="wrap" id="mainWrap" style="opacity:1">
+    <header class="top">
+      <div class="brand">LUNAVINE</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="langs" id="langPicker">EN · AR · FR · IT · DE · ES</div>
+        <button class="muteBtn" id="muteBtn">🔊</button>
+      </div>
+    </header>
+
+    <main class="hero" role="main" aria-label="Lunavine hero">
+      <div>
+        <h1 id="heroTitle">Where Souls Begin to Bloom</h1>
+        <p class="lead" id="heroSub">Discover your path. Interact with the living galaxy — click a planet to glimpse its secret. Free chart available.</p>
+        <div class="cta">
+          <button class="btn" id="openDiscover">Generate Free Chart</button>
+          <button class="btn-ghost" id="openBook">Book a Reading</button>
+        </div>
+      </div>
+
+      <div class="scene" role="figure" aria-label="Interactive galaxy">
+        <!-- Paste your Spline / 3D iframe embed link here -->
+        <iframe id="splineFrame" src="REPLACE_WITH_SPLINE_IFRAME_URL" title="Lunavine galaxy embed" loading="lazy"></iframe>
+      </div>
+    </main>
+
+    <section id="discover">
+      <h2 style="color:var(--gold)">Discover Your Map</h2>
+      <p>Enter your birth details to generate a free natal chart snapshot. Personal interpretation is available via paid readings.</p>
+      <form action="https://formspree.io/f/REPLACE_FORM_ID" method="POST" style="max-width:760px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input name="name" placeholder="Full name" required style="flex:1;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#fff">
+          <input name="date" type="date" required style="padding:10px;border-radius:8px;border:0;background:var(--glass);color:#fff">
+          <input name="time" type="time" style="padding:10px;border-radius:8px;border:0;background:var(--glass);color:#fff">
+          <input name="place" placeholder="Birth place (city, country)" style="padding:10px;border-radius:8px;border:0;background:var(--glass);color:#fff">
+        </div>
+        <button class="btn" type="submit" style="margin-top:12px">Generate free chart</button>
+      </form>
+    </section>
+
+    <section id="services">
+      <h2 style="color:var(--gold)">Our Services</h2>
+      <div class="grid3">
+        <div class="card"><h3>Gold — Core</h3><p>Sun + Moon + Mercury analysis; inner map snapshot; 3 Q&A.</p></div>
+        <div class="card"><h3>Diamond — Throne</h3><p>Full reading, Saturn/Node return checks, VIP session.</p></div>
+        <div class="card"><h3>Black VIP</h3><p>Exclusive deep work, monthly guidance, personal PDF book.</p></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 style="color:var(--gold)">About Lunavine</h2>
+      <div class="card">
+        <strong>Since 2016</strong>
+        <p>Astrology and cosmic energy transformed a life from fear to purpose. Lunavine helps you decode your soul and reclaim your path.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 style="color:var(--gold)">Contact & Links</h2>
+      <p>Email: <a id="emailLink" href="mailto:REPLACE_WITH_EMAIL">REPLACE_WITH_EMAIL</a></p>
+      <p>Instagram: <a id="igLink" href="REPLACE_WITH_INSTAGRAM" target="_blank">Instagram</a> · Etsy: <a id="etsyLink" href="REPLACE_WITH_ETSY" target="_blank">Etsy</a></p>
+    </section>
+
+    <footer>
+      <small>© Lunavine — Decode Your Soul</small>
+    </footer>
+  </div>
+
+  <script>
+    /* TRANSLATIONS (minimal keys) - you can replace with external JSON file */
+    const translations = {
+      "en": {
+        "heroTitle":"Where Souls Begin to Bloom",
+        "heroSub":"Discover your path. Interact with the living galaxy — click a planet to glimpse its secret. Free chart available.",
+        "btnDiscover":"Generate Free Chart",
+        "btnBook":"Book a Reading"
+      },
+      "ar": {
+        "heroTitle":"هنا تبدأ الأرواح بازدهارها",
+        "heroSub":"اكتشف مسارك. تفاعل مع المجرة الحيّة — اضغط على كوكب لمعرفة لمحة عنه. الخريطة المجانية متاحة.",
+        "btnDiscover":"استخراج الخريطة المجانية",
+        "btnBook":"احجزي قراءة"
+      }
+      /* add FR/IT/DE/ES as needed in the same structure */
+    };
+
+    /* language switcher (simple) */
+    document.getElementById('langPicker').addEventListener('click',(e)=>{
+      // cycles languages for demo: en->ar->fr->it->de->es
+      const order = ['en','ar','fr','it','de','es'];
+      let current = localStorage.getItem('lunavine_lang') || 'en';
+      let idx = order.indexOf(current);
+      idx = (idx+1) % order.length;
+      const next = order[idx];
+      localStorage.setItem('lunavine_lang', next);
+      applyLang(next);
+    });
+    function applyLang(lang){
+      const t = translations[lang] || translations['en'];
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroSub').textContent = t.heroSub;
+      document.querySelector('.btn').textContent = t.btnDiscover;
+      document.querySelector('.btn-ghost').textContent = t.btnBook;
+      document.getElementById('langPicker').textContent = lang.toUpperCase();
+    }
+    applyLang(localStorage.getItem('lunavine_lang') || 'en');
+
+    /* overlay enter & audio control */
+    const enterBtn = document.getElementById('enterBtn');
+    const overlay = document.getElementById('entryOverlay');
+    const audio = document.getElementById('bgAudio');
+    const muteBtn = document.getElementById('muteBtn');
+    let isMuted = true;
+    muteBtn.addEventListener('click', ()=>{
+      if(isMuted){ audio.play().catch(()=>{}); isMuted=false; muteBtn.textContent='🔊'; } else { audio.pause(); isMuted=true; muteBtn.textContent='🔇'; }
+    });
+    enterBtn.addEventListener('click', ()=>{
+      overlay.style.display='none';
+      // autoplayer: try to play
+      audio.play().catch(()=>{ /* may require user gesture depending on browser */});
+    });
+
+    // nav buttons scroll
+    document.getElementById('openDiscover').addEventListener('click', ()=>document.getElementById('discover').scrollIntoView({behavior:'smooth'}));
+    document.getElementById('openBook').addEventListener('click', ()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}));
+  </script>
+</body>
+</html>
